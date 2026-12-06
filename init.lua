@@ -20,6 +20,14 @@ vim.opt.updatetime = 250 -- faster CursorHold / swap writes
 
 vim.o.winborder = "rounded" -- keeps the border rounded
 
+vim.opt.shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "powershell"
+vim.opt.shellcmdflag =
+	"-NoLogo -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -Command $PSStyle.OutputRendering='PlainText';[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$PSDefaultParameterValues['Out-File:Encoding']='utf8';"
+vim.opt.shellredir = '2>&1 | %%{ "$_" } | Out-File %s; exit $LastExitCode'
+vim.opt.shellpipe = '2>&1 | %%{ "$_" } | Tee-Object %s; exit $LastExitCode'
+vim.opt.shellquote = ""
+vim.opt.shellxquote = ""
+
 require("config.lazy")
 
 vim.filetype.add({ extension = { bidhu = "bidhuscript" } })
